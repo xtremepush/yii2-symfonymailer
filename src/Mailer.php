@@ -73,7 +73,7 @@ class Mailer extends BaseMailer
         $this->_transport = $transport instanceof TransportInterface ? $transport : $this->createTransport($transport);
     }
 
-    private function getTransport(): TransportInterface
+    public function getTransport(): TransportInterface
     {
         /** @psalm-suppress RedundantPropertyInitializationCheck Yii2 configuration flow does not guarantee full initialisation */
         if (!isset($this->_transport)) {
