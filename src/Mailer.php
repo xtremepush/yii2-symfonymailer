@@ -56,7 +56,7 @@ class Mailer extends BaseMailer
     /**
      * @return SymfonyMailer Swift mailer instance
      */
-    private function getSymfonyMailer(): SymfonyMailer
+    public function getSymfonyMailer(): SymfonyMailer
     {
         if (!isset($this->symfonyMailer)) {
             $this->symfonyMailer = $this->createSymfonyMailer();
@@ -79,7 +79,7 @@ class Mailer extends BaseMailer
         $this->symfonyMailer = null;
     }
 
-    private function getTransport(): TransportInterface
+    public function getTransport(): TransportInterface
     {
         /** @psalm-suppress RedundantPropertyInitializationCheck Yii2 configuration flow does not guarantee full initialisation */
         if (!isset($this->_transport)) {
